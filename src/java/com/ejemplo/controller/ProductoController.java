@@ -47,4 +47,8 @@ public class ProductoController {
     public boolean actualizar(Integer id, String nuevoNombre, Double nuevoPrecio, Integer nuevoStock){
         return  daoProducto.actualizar(id, nuevoNombre, nuevoPrecio, nuevoStock);
     }
+    
+    public boolean eliminar(Integer id){
+        return  daoProducto.eliminar(id);
+    }
 }

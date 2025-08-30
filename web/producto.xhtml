@@ -49,8 +49,29 @@
                         <f:setPropertyActionListener value="#{p.stock}"
                                                      target="#{productoBean.stock}" />
                     </p:commandButton>
+
+                    <p:commandButton icon="ui-icon-trash"
+                                     styleClass="ui-button-rounded ui-button-success" 
+                                     actionListener="#{productoBean.eliminar()}"
+                                     update=":form:tablaProdcuto :form:msg"
+                                     title="Eliminar"
+                                     oncomplete="PF('confirmEliminar').show()">
+                        <f:setPropertyActionListener value="#{p.idProducto}"
+                                                     target="#{productoBean.id}" />
+                    </p:commandButton>
                 </p:column>
             </p:dataTable>
+
+            <!-- Confirmación Eliminar -->
+            <p:confirmDialog widgetVar="confirmEliminar" header="Confirmación" message="¿Eliminar el departamento seleccionada?"
+                             severity="alert">
+                <p:commandButton value="Sí, eliminar" icon="ui-icon-trash"
+                                 actionListener="#{productoBean.eliminar()}"
+                                 update=":form:tablaProdcuto :form:msg"
+                                 oncomplete="PF('confirmEliminar').hide()" />
+                <p:commandButton value="Cancelar" type="button" icon="ui-icon-close"
+                                 onclick="PF('confirmEliminar').hide()" />
+            </p:confirmDialog>
         </h:form>
 
         <!-- Diálogo: Nuevo Producto -->

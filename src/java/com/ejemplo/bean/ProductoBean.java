@@ -37,6 +37,10 @@ public class ProductoBean implements Serializable {
 
         listaProductos = productoController.listar();
     }
+    
+    public void listar() {
+        this.listaProductos = productoController.listar();
+    }
 
     public void insertar() {
         if (productoController.insertar(this.nombre, this.precio, this.stock)) {
@@ -58,12 +62,6 @@ public class ProductoBean implements Serializable {
         }
     }
 
-    
-
-    public void listar() {
-        this.listaProductos = productoController.listar();
-    }
-
     public void actualizar() {
         if (productoController.actualizar(this.id, this.nombre, this.precio, this.stock)) {
             FacesMessage message = new FacesMessage(
@@ -79,6 +77,26 @@ public class ProductoBean implements Serializable {
                     FacesMessage.SEVERITY_ERROR,
                     "Error",
                     "No se actualizó el registro"
+            );
+            PrimeFaces.current().dialog().showMessageDynamic(message);
+        }
+    }
+
+    public void eliminar() {
+        if (productoController.eliminar(id)) {
+            FacesMessage message = new FacesMessage(
+                    FacesMessage.SEVERITY_INFO,
+                    "Éxito",
+                    "El registro se eliminó correctamente"
+            );
+            PrimeFaces.current().dialog().showMessageDynamic(message);
+            //PrimeFaces.current().ajax().update("form:msg");
+            listar();
+        } else {
+            FacesMessage message = new FacesMessage(
+                    FacesMessage.SEVERITY_ERROR,
+                    "Error",
+                    "No se eliminó el registro"
             );
             PrimeFaces.current().dialog().showMessageDynamic(message);
         }
