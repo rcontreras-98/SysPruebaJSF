@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+    <h:head>
+        <title>Personas</title>
+    </h:head>
+    <h:body>
+        <h:form id="form">
+            <p:growl id="msg" showDetail="true"></p:growl>
+
+            <p:toolbar>
+                <p:toolbarGroup>
+                    <p:commandButton value="Nueva Persona" icon="ui-icon-plus" 
+                                     onclick="PF('dlgNueva').show(); return false;"></p:commandButton>
+                </p:toolbarGroup>
+            </p:toolbar>
+
+            <p:dataTable id="tablaPersona" value="#{personaBean.personaList}" var="p"
+                         paginator="true" rows="10">
+
+                <p:column headerText="Id" style="width:80px">
+                    <h:outputText value="#{p.idPersona}" />
+                </p:column>
+                <p:column headerText="Nombre">
+                    <h:outputText value="#{p.nombrePersona}" />
+                </p:column>
+                <p:column headerText="Correo">
+                    <h:outputText value="#{p.correo}" />
+                </p:column>
+
+                <p:column headerText="Acciones" style="width:220px">
+                    <p:commandButton icon="ui-icon-pencil"
+                                     styleClass="ui-button-rounded ui-button-success" 
+                                     update=":formEditar"
+                                     title="Editar"
+                                     oncomplete="PF('dlgEditar').show()">
+                        <f:setPropertyActionListener value="#{p}"
+                                                     target="#{personaBean.perSeleccionada}" />
+                    </p:commandButton>
+
+                    <p:commandButton icon="ui-icon-trash"
+                                     styleClass="ui-button-rounded ui-button-success" 
+                                     actionListener="#{personaBean.eliminar()}"
+                                     update=":form:tablaPersona :form:msg"
+                                     title="Eliminar"
+                                     oncomplete="PF('confirmEliminar').show()">
+                        <f:setPropertyActionListener value="#{p}"
+                                                     target="#{personaBean.perSeleccionada}" />
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+
+            <!-- Confirmación Eliminar -->
+            <p:confirmDialog widgetVar="confirmEliminar" header="Confirmación" message="¿Eliminar la persona seleccionada?"
+                             severity="alert">
+                <p:commandButton value="Sí, eliminar" icon="ui-icon-trash"
+                                 actionListener="#{personaBean.eliminar()}"
+                                 update=":form:tablaPersona :form:msg"
+                                 oncomplete="PF('confirmEliminar').hide()" />
+                <p:commandButton value="Cancelar" type="button" icon="ui-icon-close"
+                                 onclick="PF('confirmEliminar').hide()" />
+            </p:confirmDialog>
+        </h:form>
+        <h:form id="formNuevo">
+            <!-- Diálogo: Nueva Persona -->
+            <p:dialog header="Nueva Persona" widgetVar="dlgNueva" modal="true" resizable="false">
+                <h:panelGrid id="dlgNuevaForm" columns="2" cellpadding="5">
+                    <h:outputLabel value="Nombre:" for="nNombre" />
+                    <p:inputText id="nNombre" value="#{personaBean.nombrePersona}" required="true" requiredMessage="Es obligatorio el nombre"/>
+
+                    <h:outputLabel value="Correo:" for="nCorreo" />
+                    <p:inputText id="nCorreo" value="#{personaBean.correo}" required="true" requiredMessage="Es obligatorio el correo"/>
+                </h:panelGrid>
+                <f:facet name="footer">
+                    <p:commandButton value="Guardar" icon="ui-icon-check"
+                                     actionListener="#{personaBean.insertar()}"
+                                     update=":form:tablaPersona :form:msg"
+                                     oncomplete="PF('dlgNueva').hide()"/>
+                    <p:commandButton value="Cancelar" type="button" icon="ui-icon-close"
+                                     onclick="PF('dlgNueva').hide()"/>
+                </f:facet>
+            </p:dialog>
+        </h:form>
+        
+        <!-- Editar Persona -->
+        <h:form id="formEditar">
+            <!-- Editar Persona -->
+            <p:dialog id="dlgEditar" header="Editar Persona" widgetVar="dlgEditar" modal="true" resizable="false">
+                <h:panelGrid id="dlgEditarForm" columns="2" cellpadding="5">
+                    <h:outputLabel value="ID:" />
+                    <h:outputText value="#{personaBean.perSeleccionada.idPersona}" />
+
+                    <h:outputLabel value="Nombre:" for="eNombre" />
+                    <p:inputText id="eNombre" value="#{personaBean.perSeleccionada.nombrePersona}" required="true"/>
+
+                    <h:outputLabel value="Correo:" for="eCorreo" />
+                    <p:inputText id="eCorreo" value="#{personaBean.perSeleccionada.correo}" required="true"/>
+                </h:panelGrid>
+                <f:facet name="footer">
+                    <p:commandButton value="Actualizar" icon="ui-icon-check"
+                                     actionListener="#{personaBean.actualizar()}"
+
+                                     update=":form:tablaPersona :form:msg"
+                                     oncomplete="PF('dlgEditar').hide()"/>
+                    <p:commandButton value="Cancelar" type="button" icon="ui-icon-close"
+                                     onclick="PF('dlgEditar').hide()"/>
+                </f:facet>
+            </p:dialog>
+        </h:form>
+
+    </h:body>
+</html>
