@@ -26,6 +26,14 @@ public class PersonaEntity {
     private String nombre;
     private String correo;
 
+    public PersonaEntity(String nombre, String correo) {
+        this.nombre = nombre;
+        this.correo = correo;
+    }
+
+    public PersonaEntity() {
+    }
+
     public int getId() {
         return id;
     }

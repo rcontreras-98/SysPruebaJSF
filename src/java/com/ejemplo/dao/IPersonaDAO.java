@@ -13,8 +13,9 @@ import java.util.List;
  * @author rcontreras
  */
 public interface IPersonaDAO {
-    public boolean insertar(PersonaEntity persona);
-    public boolean actualizar(PersonaEntity persona);
-    public boolean eliminar(PersonaEntity persona);
+    public boolean insertar(String nombre, String correo);
+    public boolean actualizar(Integer id, String nombre, String correo);
+    public boolean eliminar(Integer id);
     public List<PersonaEntity> listar();
+    public PersonaEntity filtrarPorId(Integer id);
 }
